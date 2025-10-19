@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌹 Thiệp Chúc Mừng Ngày Phụ Nữ Việt Nam 20/10 🌹</title>
+    
+    <style>
+        body {
+            display: flex; /* Bố cục linh hoạt */
+            justify-content: center; /* Căn giữa theo chiều ngang */
+            align-items: center; /* Căn giữa theo chiều dọc */
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f7e1e6; /* Màu nền hồng nhạt, phù hợp với chủ đề */
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            overflow: hidden; /* Giúp hiệu ứng cánh hoa không gây thanh cuộn */
+        }
+
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            max-width: 80%;
+            /* Hiệu ứng ban đầu: làm cho tấm thiệp xuất hiện từ từ */
+            animation: fadeIn 2s ease-in-out; 
+        }
+
+        h1 {
+            color: #d81e5b; /* Màu hồng đậm */
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #333;
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            padding: 10px 20px;
+            background-color: #ff6f91;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 1.1em;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #ff4a6e;
+        }
+
+        #secretMessage {
+            margin-top: 30px;
+            color: #e83e8c;
+            font-style: italic;
+            display: none; /* Rất quan trọng: Ban đầu ẩn thông điệp đi */
+        }
+
+        /* --- Hiệu ứng động Cánh hoa bay (Animation) --- */
+        
+        /* Keyframe cho hiệu ứng xuất hiện của tấm thiệp */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        /* Keyframe cho hiệu ứng cánh hoa rơi */
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+            50% { transform: translateY(-50vh) translateX(10vw) rotate(180deg); opacity: 0.8; }
+            100% { transform: translateY(-100vh) translateX(0) rotate(360deg); opacity: 0; }
+        }
+
+        .flower {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background-color: rgba(255, 192, 203, 0.7); /* Màu cánh hoa */
+            border-radius: 50%;
+            pointer-events: none; /* Không ảnh hưởng đến click chuột */
+            animation: float 10s linear infinite;
+        }
+        
+        /* Định vị ngẫu nhiên cho một vài cánh hoa */
+        .flower:nth-child(1) { top: 100%; left: 5%; animation-duration: 8s; }
+        .flower:nth-child(2) { top: 100%; left: 90%; animation-duration: 12s; }
+        .flower:nth-child(3) { top: 100%; left: 20%; animation-duration: 7s; }
+        .flower:nth-child(4) { top: 100%; left: 75%; animation-duration: 15s; }
+        .flower:nth-child(5) { top: 100%; left: 40%; animation-duration: 9s; }
+
+    </style>
+</head>
+<body>
+    <div class="flower"></div>
+    <div class="flower"></div>
+    <div class="flower"></div>
+    <div class="flower"></div>
+    <div class="flower"></div>
+    
+    <div class="container">
+        <h1>💐 Chúc Mừng Ngày Phụ Nữ Việt Nam 20/10! 💐</h1>
+        <p>Xin gửi lời chúc tốt đẹp nhất, chân thành nhất đến người phụ nữ tuyệt vời.</p>
+        <p>Chúc Mẹ Xị luôn xinh đẹp, hạnh phúc và thành công trong cuộc sống!</p>
+        
+        <button class="cta-button" onclick="showSecretMessage()">Nhấn vào đây để nhận một điều bất ngờ</button>
+        
+        <div id="secretMessage">
+            "Mẹ Xị là người phụ nữ mạnh mẽ và thương gia đình mà Ry biết. Cảm ơn vì tất cả!"
+            <p>— From Jerry/p>
+        </div>
+    </div>
+
+    <script>
+        function showSecretMessage() {
+            var message = document.getElementById('secretMessage');
+            var button = document.querySelector('.cta-button');
+
+            // Logic: Nếu thông điệp đang ẩn (display === 'none') thì hiển thị nó ra
+            if (message.style.display === 'none' || message.style.display === '') {
+                message.style.display = 'block'; // Hiển thị thông điệp
+                button.innerText = '🎁 Bất ngờ đã được mở! (Nhấn lại để ẩn)'; // Đổi chữ nút
+            } else {
+                 message.style.display = 'none'; // Ẩn thông điệp
+                 button.innerText = 'Nhấn vào đây để nhận một điều bất ngờ'; // Đổi chữ nút
+            }
+        }
+    </script>
+</body>
+</html>
